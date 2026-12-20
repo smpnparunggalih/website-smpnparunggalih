@@ -9,7 +9,7 @@
 :root{--daun:#14532d;--hijau:#22c55e;--muda:#dcfce7;--jagung:#f59e0b;--jagung2:#facc15;--biru:#0284c7;--oranye:#ea580c;--ink:#1d2b1f;--muted:#5c6b5e;--bg:#fffdf4}
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:linear-gradient(160deg,#dcfce7,#fef9c3 55%,#e0f2fe);min-height:100vh;line-height:1.55}
-.wrap{max-width:920px;margin:0 auto;padding:22px}
+.wrap{max-width:1180px;margin:0 auto;padding:22px}
 header{background:linear-gradient(120deg,var(--daun),var(--biru));color:#fff;border-radius:22px;padding:22px 26px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;box-shadow:0 16px 36px rgba(20,83,45,.3)}
 header h1{font-size:1.35rem}
 header p{opacity:.92;font-size:.92rem}
@@ -39,11 +39,30 @@ textarea{min-height:96px;resize:vertical}
 .item{border:2px dashed #bbf7d0;border-radius:18px;padding:18px;margin-top:16px;background:#fffef8}
 .item-head{display:flex;justify-content:space-between;align-items:center}
 .item-head b{color:var(--daun)}
-.simpan-bar{position:sticky;bottom:14px;background:#fff;border-radius:20px;padding:16px 20px;margin-top:26px;box-shadow:0 18px 40px rgba(20,83,45,.3);display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.simpan-bar{position:sticky;top:14px;z-index:50;background:#fff;border-radius:20px;padding:16px 20px;margin-top:26px;box-shadow:0 18px 40px rgba(20,83,45,.3);display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
 #pesan{font-weight:800}
 .sukses{color:#15803d}.gagal{color:#b91c1c}
 .sembunyi{display:none!important}
 .login-box{max-width:440px;margin:60px auto}
+
+/* Tata letak tab samping */
+.admin-layout{display:grid;grid-template-columns:232px minmax(0,1fr);gap:22px;align-items:start;margin-top:22px}
+.tab-samping{position:sticky;top:96px;background:#fff;border-radius:22px;padding:14px;box-shadow:0 12px 32px rgba(20,83,45,.12);display:flex;flex-direction:column;gap:4px;max-height:calc(100vh - 116px);overflow-y:auto}
+.tab-samping .tab-judul{font-weight:900;color:var(--daun);font-size:.85rem;letter-spacing:.04em;padding:4px 12px 10px}
+.tab-btn{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:transparent;cursor:pointer;padding:11px 14px;border-radius:14px;font:inherit;font-weight:700;font-size:.95rem;color:var(--ink);transition:.15s}
+.tab-btn:hover{background:var(--muda)}
+.tab-btn.aktif{background:linear-gradient(120deg,var(--daun),var(--biru));color:#fff;box-shadow:0 8px 20px rgba(20,83,45,.3)}
+.tab-isi{min-width:0}
+.tab-isi .card{margin-top:0}
+.tab-pane{display:none}
+.tab-pane.aktif{display:block;margin-bottom:22px}
+.tab-isi .tab-pane.aktif + .tab-pane.aktif{margin-top:22px}
+@media(max-width:860px){
+  .admin-layout{grid-template-columns:1fr;gap:14px}
+  .tab-samping{position:sticky;top:88px;z-index:40;flex-direction:row;overflow-x:auto;overflow-y:hidden;max-height:none;padding:10px}
+  .tab-samping .tab-judul{display:none}
+  .tab-btn{width:auto;white-space:nowrap;padding:10px 16px}
+}
 .peringatan{background:#fef9c3;border:2px solid var(--jagung2);border-radius:16px;padding:14px 18px;font-size:.93rem;margin-top:16px}
 </style>
 </head>
@@ -66,14 +85,42 @@ textarea{min-height:96px;resize:vertical}
 
 <div id="panel" class="sembunyi">
   <div class="card" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center">
-    <div><b id="sesi-info"></b><br><span style="color:var(--muted);font-size:.92rem">Setelah mengubah, tekan tombol Simpan di bawah, lalu buka halaman web untuk melihat hasilnya.</span></div>
+    <div><b id="sesi-info"></b><br><span style="color:var(--muted);font-size:.92rem">Pilih bagian di menu samping, ubah isinya, lalu tekan tombol Simpan di atas dan buka halaman web untuk melihat hasilnya.</span></div>
     <div style="display:flex;gap:10px;flex-wrap:wrap">
       <a class="btn btn-biru btn-kecil" href="index.html" target="_blank">👀 Lihat Web</a>
       <button class="btn btn-abu btn-kecil" id="btn-keluar">Keluar</button>
     </div>
   </div>
-  <div id="formulir"></div>
+  <div class="simpan-bar">
+    <span id="pesan"></span>
+    <button class="btn btn-utama" id="btn-simpan" style="font-size:1.05rem">💾 SIMPAN SEMUA PERUBAHAN</button>
+  </div>
 
+  <div class="admin-layout">
+    <nav class="tab-samping" id="tab-samping" aria-label="Bagian isi web">
+      <div class="tab-judul">BAGIAN ISI WEB</div>
+      <button type="button" class="tab-btn" data-tab="sekolah">🏫 Sekolah</button>
+      <button type="button" class="tab-btn" data-tab="hero">🎉 Hero</button>
+      <button type="button" class="tab-btn" data-tab="keunggulan">⭐ Keunggulan</button>
+      <button type="button" class="tab-btn" data-tab="tentang">🏫 Tentang & Statistik</button>
+      <button type="button" class="tab-btn" data-tab="video-spmb">🎬 Video & SPMB</button>
+      <button type="button" class="tab-btn" data-tab="sambutan">👨‍🏫 Sambutan</button>
+      <button type="button" class="tab-btn" data-tab="visi">🌟 Visi</button>
+      <button type="button" class="tab-btn" data-tab="lokal">🌽 Kearifan Lokal</button>
+      <button type="button" class="tab-btn" data-tab="profil">📋 Profil</button>
+      <button type="button" class="tab-btn" data-tab="guru">👩‍🏫 Guru</button>
+      <button type="button" class="tab-btn" data-tab="agenda">📅 Agenda</button>
+      <button type="button" class="tab-btn" data-tab="pengumuman">📢 Pengumuman</button>
+      <button type="button" class="tab-btn" data-tab="testimoni">💬 Testimoni</button>
+      <button type="button" class="tab-btn" data-tab="galeri">🖼️ Galeri</button>
+      <button type="button" class="tab-btn" data-tab="info-cepat">⚡ Informasi Cepat</button>
+      <button type="button" class="tab-btn" data-tab="kontak">📍 Kontak</button>
+      <button type="button" class="tab-btn" data-tab="backup">💾 Backup & Password</button>
+    </nav>
+    <div class="tab-isi">
+      <div id="formulir"></div>
+
+      <div class="tab-pane" data-pane="backup">
   <div class="card">
     <h2>🔑 Ganti Password Admin</h2>
     <div class="baris">
@@ -92,9 +139,8 @@ textarea{min-height:96px;resize:vertical}
     </div>
   </div>
 
-  <div class="simpan-bar">
-    <span id="pesan"></span>
-    <button class="btn btn-utama" id="btn-simpan" style="font-size:1.05rem">💾 SIMPAN SEMUA PERUBAHAN</button>
+      </div>
+    </div>
   </div>
 </div>
 </div>
@@ -107,6 +153,20 @@ var K = null, sesi = null;
 function el(id){return document.getElementById(id)}
 function esc(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function pesan(teks, ok){ var p=el("pesan"); p.textContent=teks; p.className=ok?"sukses":"gagal"; }
+var tabAktif = "sekolah";
+function terapkanTab(){
+  document.querySelectorAll(".tab-btn").forEach(function(b){
+    var aktif = b.dataset.tab === tabAktif;
+    b.classList.toggle("aktif", aktif);
+    if (aktif && window.innerWidth <= 860) b.scrollIntoView({block:"nearest", inline:"center"});
+  });
+  document.querySelectorAll(".tab-pane").forEach(function(p){
+    p.classList.toggle("aktif", p.dataset.pane === tabAktif);
+  });
+}
+document.querySelectorAll(".tab-btn").forEach(function(b){
+  b.addEventListener("click", function(){ tabAktif = b.dataset.tab; terapkanTab(); window.scrollTo({top:0, behavior:"smooth"}); });
+});
 
 el("mode-badge").textContent = WebSekolah.online ? "🟢 MODE ONLINE (Supabase)" : "🟡 MODE DEMO LOKAL";
 el("mode-badge").className = "mode " + (WebSekolah.online ? "mode-online" : "mode-demo");
@@ -132,8 +192,8 @@ function kolomFoto(label, jalur){
     (v ? '<button type="button" class="btn btn-merah" data-hapus-foto="'+jalur+'">Hapus foto</button>' : '')+
     '</div></div>';
 }
-function kartu(judul, ket, isi){
-  return '<div class="card"><h2>'+judul+'</h2>'+(ket?'<p class="ket">'+ket+'</p>':'')+isi+'</div>';
+function kartu(judul, ket, isi, tab){
+  return '<div class="card tab-pane" data-pane="'+tab+'"><h2>'+judul+'</h2>'+(ket?'<p class="ket">'+ket+'</p>':'')+isi+'</div>';
 }
 function daftar(nama, judulItem, kolomItem){
   var html = ambil(nama).map(function(item, i){
@@ -151,7 +211,7 @@ function bangunFormulir(){
     '<div class="baris">'+kolom("Dinas (baris atas)","sekolah.dinas")+kolom("Alamat domain","sekolah.domain")+'</div>'+
     kolomFoto("Logo sekolah (kosongkan = ikon jagung)","sekolah.logo")+
     '<div class="baris">'+kolom("Nama maskot","sekolah.maskotNama")+kolom("Keterangan maskot","sekolah.maskotKet")+'</div>'+
-    kolomFoto("Foto maskot","sekolah.maskotFoto"));
+    kolomFoto("Foto maskot","sekolah.maskotFoto"), "sekolah");
 
   h += kartu("🎉 Bagian Pembuka (Hero)", "Judul besar dan tiga foto miring di bagian atas halaman.",
     kolom("Label kecil di atas judul","hero.badge")+
@@ -161,25 +221,25 @@ function bangunFormulir(){
     kolomFoto("Foto hero 1 (kiri besar)","hero.foto.0")+
     kolomFoto("Foto hero 2 (kanan)","hero.foto.1")+
     kolomFoto("Foto hero 3 (bawah)","hero.foto.2")+
-    kolom("Teks strip kuning berjalan","strip"));
+    kolom("Teks strip kuning berjalan","strip"), "hero");
 
   h += kartu("⭐ Keunggulan Singkat", "Lima kartu keunggulan di bawah pembuka (lingkungan, guru, fasilitas, ekstrakurikuler, SPMB).",
     daftar("keunggulanSingkat","Kartu keunggulan",function(i){
       return '<div class="baris">'+kolom("Ikon (emoji)","keunggulanSingkat."+i+".ikon")+kolom("Judul","keunggulanSingkat."+i+".judul")+'</div>'+
              kolom("Penjelasan singkat","keunggulanSingkat."+i+".isi","area");
-    }));
+    }), "keunggulan");
 
   h += kartu("🏫 Tentang Sekolah", "Paragraf tentang sekolah dan foto di sampingnya.",
     kolom("Judul bagian","tentang.judul")+
     kolom("Paragraf tentang (pisahkan paragraf dengan baris kosong)","tentang.teks","area")+
     kolomFoto("Foto tentang sekolah","tentang.foto")+
-    kolom("Keterangan foto","tentang.ketFoto"));
+    kolom("Keterangan foto","tentang.ketFoto"), "tentang");
 
   h += kartu("🔢 Angka Statistik", "Kartu angka warna-warni: peserta didik, guru & staf, ruang kelas, ekstrakurikuler, tahun berdiri, akreditasi. Isi data asli sekolah, hapus label CONTOH.",
     daftar("statistik","Kartu statistik",function(i){
       return '<div class="baris3">'+kolom("Ikon (emoji)","statistik."+i+".ikon")+kolom("Angka","statistik."+i+".angka")+kolom("Label","statistik."+i+".label")+'</div>'+
              kolom("Keterangan kecil","statistik."+i+".ket");
-    }));
+    }), "tentang");
 
   h += kartu("🎬 Video Profil & SPMB Online", "Video profil: tempel tautan YouTube (youtube.com/watch?v=... atau youtu.be/...), kosongkan bila belum ada. SPMB: isi tautan formulir pendaftaran resmi, kosongkan bila belum dibuka.",
     kolom("Judul video profil","videoProfil.judul")+
@@ -187,19 +247,19 @@ function bangunFormulir(){
     kolom("Tautan YouTube video profil","videoProfil.tautanYoutube")+
     kolom("Judul SPMB","spmb.judul")+
     kolom("Penjelasan SPMB","spmb.teks","area")+
-    '<div class="baris">'+kolom("Teks tombol SPMB","spmb.labelTombol")+kolom("Tautan formulir SPMB online","spmb.tautan")+'</div>');
+    '<div class="baris">'+kolom("Teks tombol SPMB","spmb.labelTombol")+kolom("Tautan formulir SPMB online","spmb.tautan")+'</div>', "video-spmb");
 
   h += kartu("👨‍🏫 Sambutan Kepala Sekolah", "",
     '<div class="baris">'+kolom("Nama kepala sekolah","sambutan.nama")+kolom("Jabatan","sambutan.jabatan")+'</div>'+
     kolomFoto("Foto kepala sekolah","sambutan.foto")+
-    kolom("Isi sambutan (pisahkan paragraf dengan baris kosong)","sambutan.isi","area"));
+    kolom("Isi sambutan (pisahkan paragraf dengan baris kosong)","sambutan.isi","area"), "sambutan");
 
   h += kartu("🌟 Visi Sekolah", "",
     kolom("Teks visi","visi.teks","area")+
     daftar("visi.pilar","Pilar visi",function(i){
       return '<div class="baris">'+kolom("Ikon (emoji)","visi.pilar."+i+".ikon")+kolom("Judul pilar","visi.pilar."+i+".judul")+'</div>'+
              kolom("Penjelasan","visi.pilar."+i+".isi","area");
-    }));
+    }), "visi");
 
   h += kartu("🌽 Kearifan Lokal Parunggalih", "",
     kolom("Judul bagian","lokal.judul")+
@@ -211,32 +271,32 @@ function bangunFormulir(){
     daftar("lokal.nilai","Nilai kearifan",function(i){
       return '<div class="baris">'+kolom("Ikon (emoji)","lokal.nilai."+i+".ikon")+kolom("Judul nilai","lokal.nilai."+i+".judul")+'</div>'+
              kolom("Penjelasan","lokal.nilai."+i+".isi","area");
-    }));
+    }), "lokal");
 
   h += kartu("👩‍🏫 Daftar Guru", "Foto, nama, dan mata pelajaran guru. Tambah/ubah/hapus sesuai data asli sekolah.",
     daftar("guru","Guru",function(i){
       return kolomFoto("Foto guru","guru."+i+".foto")+
              '<div class="baris">'+kolom("Nama guru","guru."+i+".nama")+kolom("Mata pelajaran / jabatan","guru."+i+".mapel")+'</div>';
-    }));
+    }), "guru");
 
   h += kartu("📅 Agenda Kegiatan", "Agenda terdekat sekolah: tanggal, judul, jam, dan tempat.",
     daftar("agenda","Agenda",function(i){
       return '<div class="baris">'+kolom("Tanggal (angka, mis. 25)","agenda."+i+".tanggal")+kolom("Bulan (mis. Des 2026)","agenda."+i+".bulan")+'</div>'+
              kolom("Judul agenda","agenda."+i+".judul")+
              '<div class="baris">'+kolom("Jam (mis. 07.00 WIB)","agenda."+i+".jam")+kolom("Tempat","agenda."+i+".tempat")+'</div>';
-    }));
+    }), "agenda");
 
   h += kartu("🌟 Keunggulan Kami", "Daftar poin keunggulan sekolah di samping agenda.",
     daftar("keunggulanKami","Poin keunggulan",function(i){
       return '<div class="baris">'+kolom("Ikon (emoji)","keunggulanKami."+i+".ikon")+kolom("Judul poin","keunggulanKami."+i+".judul")+'</div>'+
              kolom("Penjelasan","keunggulanKami."+i+".isi","area");
-    }));
+    }), "keunggulan");
 
   h += kartu("📋 Profil Sekolah", "Termasuk NPSN dan akreditasi — isi data asli sekolah di sini.",
     kolom("Paragraf profil","profil.teks","area")+
     daftar("profil.fakta","Kartu profil",function(i){
       return '<div class="baris3">'+kolom("Ikon (emoji)","profil.fakta."+i+".ikon")+kolom("Label","profil.fakta."+i+".label")+kolom("Isi","profil.fakta."+i+".isi")+'</div>';
-    }));
+    }), "profil");
 
   h += kartu("📢 Berita & Pengumuman", "Tambah pengumuman baru kapan saja; yang paling atas tampil paling dulu.",
     daftar("pengumuman","Pengumuman",function(i){
@@ -244,35 +304,36 @@ function bangunFormulir(){
              kolom("Judul pengumuman","pengumuman."+i+".judul")+
              kolom("Isi ringkas","pengumuman."+i+".isi","area")+
              kolomFoto("Foto pengumuman","pengumuman."+i+".foto");
-    }));
+    }), "pengumuman");
 
   h += kartu("🖼️ Galeri Foto", "",
     daftar("galeri","Foto galeri",function(i){
       return kolomFoto("Foto","galeri."+i+".foto")+
              '<div class="baris">'+kolom("Judul foto","galeri."+i+".judul")+kolom("Keterangan kecil","galeri."+i+".ket")+'</div>';
-    }));
+    }), "galeri");
 
   h += kartu("💬 Testimoni Orang Tua", "Kata-kata orang tua murid. Ganti contoh dengan testimoni asli.",
     daftar("testimoni","Testimoni",function(i){
       return kolomFoto("Foto orang tua (boleh kosong)","testimoni."+i+".foto")+
              '<div class="baris">'+kolom("Nama orang tua","testimoni."+i+".nama")+kolom("Keterangan (mis. Orang tua murid kelas VII)","testimoni."+i+".peran")+'</div>'+
              kolom("Isi testimoni","testimoni."+i+".isi","area");
-    }));
+    }), "testimoni");
 
   h += kartu("⚡ Informasi Cepat", "Empat kartu informasi cepat di atas kontak.",
     daftar("infoCepat","Info cepat",function(i){
       return '<div class="baris3">'+kolom("Ikon (emoji)","infoCepat."+i+".ikon")+kolom("Label","infoCepat."+i+".label")+kolom("Isi","infoCepat."+i+".isi")+'</div>';
-    }));
+    }), "info-cepat");
 
   h += kartu("📍 Kontak & Peta", "Nomor WhatsApp untuk tombol WA melayang: isi angka saja, mis. 081234567890. Untuk peta: buka Google Maps, cari sekolah, Bagikan, Sematkan peta, salin alamat src dari kode sematan, tempel di kolom peta.",
     kolom("Alamat lengkap","kontak.alamat","area")+
     '<div class="baris">'+kolom("Telepon / WhatsApp (tampil di kontak)","kontak.telepon")+kolom("Nomor WhatsApp tombol melayang","kontak.whatsapp")+'</div>'+
     kolom("Email","kontak.email")+
     kolom("Jam layanan","kontak.jam")+
-    kolom("Alamat sematan peta Google Maps (kosongkan bila belum ada)","kontak.petaEmbed"));
+    kolom("Alamat sematan peta Google Maps (kosongkan bila belum ada)","kontak.petaEmbed"), "kontak");
 
   el("formulir").innerHTML = h;
   pasangKejadian();
+  terapkanTab();
 }
 
 var CONTOH_BARU = {
