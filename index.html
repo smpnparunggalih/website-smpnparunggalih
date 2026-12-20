@@ -26,6 +26,17 @@ header{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.97);box-sha
 .menu{display:flex;gap:8px;font-weight:700;font-size:.94rem;flex-wrap:wrap}
 .menu a{padding:8px 13px;border-radius:999px;transition:.25s}
 .menu a:hover{background:var(--jagung2);color:#713f00;transform:translateY(-2px)}
+.menu a.aktif{background:linear-gradient(120deg,var(--daun),var(--biru));color:#fff;box-shadow:0 8px 20px rgba(20,83,45,.3)}
+[data-halaman].sembunyi{display:none!important}
+.news article a.kartu-link{display:block;color:inherit}
+.news article a.kartu-link:hover h3{color:var(--daun)}
+.baca-selengkapnya{display:inline-block;margin-top:10px;font-weight:800;color:var(--biru)}
+.artikel-detail{max-width:820px;margin:0 auto}
+.artikel-detail .thumb{border-radius:26px;overflow:hidden;position:relative;min-height:280px;margin:22px 0}
+.artikel-detail .thumb img{width:100%;height:100%;max-height:460px;object-fit:cover;display:block}
+.artikel-detail p.isi{font-size:1.08rem;line-height:1.85;color:#334155;margin-top:16px}
+.kembali{display:inline-flex;gap:8px;font-weight:800;color:var(--daun);margin-bottom:8px}
+.lihat-semua{text-align:center;margin-top:34px}
 .burger{display:none;background:var(--jagung2);border:0;font-size:1.5rem;color:#713f00;cursor:pointer;width:46px;height:46px;border-radius:14px}
 /* HERO */
 .hero{background:linear-gradient(125deg,#14532d 0%,#15803d 55%,#0284c7 130%);color:#fff;overflow:hidden;position:relative}
@@ -300,10 +311,10 @@ footer .small{margin-top:30px;padding-top:18px;border-top:1px solid rgba(255,255
 <header><div class="wrap nav">
 <a class="brand" href="#beranda"><span class="logo" id="logo-box"><svg><use href="#ikon-jagung"/></svg></span><span><b id="brand-nama"></b><span id="brand-slogan"></span></span></a>
 <button class="burger" id="burger" aria-label="Buka menu">&#9776;</button>
-<nav class="menu" id="menu"><a href="#beranda">Beranda</a><a href="#tentang">Tentang</a><a href="#sambutan">Sambutan</a><a href="#guru">Guru</a><a href="#agenda">Agenda</a><a href="#pengumuman">Pengumuman</a><a href="#galeri">Galeri</a><a href="#kontak">Kontak</a></nav>
+<nav class="menu" id="menu"><a href="#beranda" data-menu="beranda">Beranda</a><a href="#profil" data-menu="profil">Profil</a><a href="#guru" data-menu="guru">Guru</a><a href="#agenda" data-menu="agenda">Agenda</a><a href="#artikel" data-menu="artikel">Artikel</a><a href="#galeri" data-menu="galeri">Galeri</a><a href="#spmb" data-menu="spmb">SPMB</a><a href="#kontak" data-menu="kontak">Kontak</a></nav>
 </div></header>
 
-<div class="hero" id="beranda">
+<div class="hero" id="beranda" data-halaman="beranda">
 <div class="hero-bg" id="hero-bg"></div>
 <div class="dots"></div>
 <svg class="corn-bg c1"><use href="#ikon-jagung"/></svg>
@@ -313,7 +324,7 @@ footer .small{margin-top:30px;padding-top:18px;border-top:1px solid rgba(255,255
 <span class="badge"><svg><use href="#ikon-jagung"/></svg> <span id="hero-badge"></span></span>
 <h1 id="hero-judul"></h1>
 <p id="hero-teks"></p>
-<div class="cta"><a class="btn btn-jagung" href="#profil">&#127979; Kenali Sekolah Kami</a><a class="btn btn-biru" href="#kearifan-lokal">&#127805; Kearifan Lokal Kami</a><a class="btn btn-ghost" href="#pengumuman">&#128227; Pengumuman</a></div>
+<div class="cta"><a class="btn btn-jagung" href="#profil">&#127979; Kenali Sekolah Kami</a><a class="btn btn-biru" href="#profil">&#127805; Kearifan Lokal Kami</a><a class="btn btn-ghost" href="#artikel">&#128227; Artikel Terkini</a></div>
 <div class="hero-chips" id="hero-chips"></div>
 </div>
 <div class="collage" id="hero-collage"></div>
@@ -321,13 +332,13 @@ footer .small{margin-top:30px;padding-top:18px;border-top:1px solid rgba(255,255
 <svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0,40 C240,80 480,0 720,35 C960,70 1200,10 1440,45 L1440,70 L0,70 Z" fill="#fffdf4"/></svg>
 </div>
 
-<div class="strip" aria-hidden="true"><div class="strip-track" id="strip-track"></div></div>
+<div class="strip" aria-hidden="true" data-halaman="beranda"><div class="strip-track" id="strip-track"></div></div>
 
-<div class="unggul"><div class="wrap">
+<div class="unggul" data-halaman="beranda"><div class="wrap">
 <div class="unggul-grid" id="unggul-grid"></div>
 </div></div>
 
-<section id="tentang"><div class="wrap">
+<section id="tentang" data-halaman="profil"><div class="wrap">
 <div class="grid2">
 <div class="reveal">
 <span class="kicker"><svg><use href="#ikon-jagung"/></svg> Tentang Sekolah</span>
@@ -339,7 +350,7 @@ footer .small{margin-top:30px;padding-top:18px;border-top:1px solid rgba(255,255
 <div class="stats-grid enam" id="stats-grid"></div>
 </div></section>
 
-<section id="video-profil" style="padding-top:10px"><div class="wrap grid2">
+<section id="video-profil" data-halaman="profil" style="padding-top:10px"><div class="wrap grid2">
 <div class="reveal">
 <span class="kicker k-biru"><svg><use href="#ikon-jagung"/></svg> Video Profil</span>
 <h2 id="video-judul"></h2>
@@ -348,7 +359,7 @@ footer .small{margin-top:30px;padding-top:18px;border-top:1px solid rgba(255,255
 <div class="video-box reveal" id="video-box"></div>
 </div></section>
 
-<section class="spmb" id="spmb">
+<section class="spmb" id="spmb" data-halaman="spmb">
 <svg class="corn-bg"><use href="#ikon-jagung"/></svg>
 <div class="wrap" style="position:relative;z-index:1">
 <span class="kicker k-kuning"><svg><use href="#ikon-jagung"/></svg> Penerimaan Murid Baru</span>
@@ -357,7 +368,15 @@ footer .small{margin-top:30px;padding-top:18px;border-top:1px solid rgba(255,255
 <div id="spmb-tombol"></div>
 </div></section>
 
-<section id="sambutan"><div class="wrap grid2">
+<section id="ringkasan" data-halaman="beranda" style="padding-bottom:20px"><div class="wrap">
+<span class="kicker"><svg><use href="#ikon-jagung"/></svg> Ringkasan Sekolah</span>
+<h2 id="ringkasan-judul"></h2>
+<p class="lead" id="ringkasan-teks" style="margin-top:12px"></p>
+<div class="stats-grid enam" id="stats-beranda"></div>
+<div class="lihat-semua"><a class="btn btn-biru" href="#profil">Lihat Profil Lengkap Sekolah</a></div>
+</div></section>
+
+<section id="sambutan" data-halaman="beranda"><div class="wrap grid2">
 <div class="sambutan-foto reveal" id="sambutan-foto"></div>
 <div class="reveal">
 <span class="kicker"><svg><use href="#ikon-jagung"/></svg> Sambutan Kepala Sekolah</span>
@@ -367,7 +386,19 @@ footer .small{margin-top:30px;padding-top:18px;border-top:1px solid rgba(255,255
 </div>
 </div></section>
 
-<section class="visi" id="visi">
+<section class="pengumuman" id="artikel-terkini" data-halaman="beranda"><div class="wrap">
+<span class="kicker k-biru"><svg><use href="#ikon-jagung"/></svg> Artikel Kegiatan Terkini</span>
+<h2>Kabar Terbaru dari <span class="u">Sekolah</span></h2>
+<p class="lead">Artikel kegiatan dan pengumuman paling baru. Klik untuk membaca selengkapnya.</p>
+<div class="news" id="news-terkini"></div>
+<div class="lihat-semua"><a class="btn btn-jagung" href="#artikel">Lihat Semua Artikel</a></div>
+</div></section>
+
+<section id="artikel-detail" data-halaman="artikel-detail"><div class="wrap">
+<div class="artikel-detail" id="artikel-detail-isi"></div>
+</div></section>
+
+<section class="visi" id="visi" data-halaman="profil">
 <svg class="corn-bg c1"><use href="#ikon-jagung"/></svg>
 <svg class="corn-bg c2"><use href="#ikon-jagung"/></svg>
 <div class="wrap">
@@ -376,7 +407,7 @@ footer .small{margin-top:30px;padding-top:18px;border-top:1px solid rgba(255,255
 <div class="pillars" id="visi-pilar"></div>
 </div></section>
 
-<section class="lokal" id="kearifan-lokal">
+<section class="lokal" id="kearifan-lokal" data-halaman="profil">
 <svg class="corn-bg"><use href="#ikon-jagung"/></svg>
 <div class="wrap">
 <span class="kicker k-kuning"><svg><use href="#ikon-jagung"/></svg> Kearifan Lokal Parunggalih</span>
@@ -395,14 +426,14 @@ footer .small{margin-top:30px;padding-top:18px;border-top:1px solid rgba(255,255
 </div>
 </div></section>
 
-<section class="guru-sec" id="guru"><div class="wrap">
+<section class="guru-sec" id="guru" data-halaman="guru"><div class="wrap">
 <span class="kicker k-kuning"><svg><use href="#ikon-jagung"/></svg> Guru &amp; Tenaga Pendidik</span>
 <h2>Kenali <span class="u">Guru-Guru</span> Kami</h2>
 <p class="lead">Daftar guru di bawah ini masih contoh tampilan — nama, mata pelajaran, dan foto asli akan dilengkapi sekolah.</p>
 <div class="guru-grid" id="guru-grid"></div>
 </div></section>
 
-<section id="agenda"><div class="wrap">
+<section id="agenda" data-halaman="agenda"><div class="wrap">
 <div class="grid2" style="align-items:start">
 <div class="reveal">
 <span class="kicker"><svg><use href="#ikon-jagung"/></svg> Agenda Kegiatan</span>
@@ -417,35 +448,35 @@ footer .small{margin-top:30px;padding-top:18px;border-top:1px solid rgba(255,255
 </div>
 </div></section>
 
-<section id="profil"><div class="wrap">
+<section id="profil" data-halaman="profil"><div class="wrap">
 <span class="kicker"><svg><use href="#ikon-jagung"/></svg> Profil Sekolah</span>
 <h2>Mengenal <span class="u">SMPN Parunggalih</span> Satu Atap</h2>
 <p class="lead" id="profil-teks"></p>
 <div class="profil-grid" id="profil-fakta"></div>
 </div></section>
 
-<section class="pengumuman" id="pengumuman"><div class="wrap">
-<span class="kicker k-biru"><svg><use href="#ikon-jagung"/></svg> Berita &amp; Pengumuman</span>
-<h2>Kabar Terbaru dari <span class="u">Sekolah</span></h2>
-<p class="lead">Bagian ini akan diisi kabar resmi sekolah. Tiga kartu di bawah ini masih contoh tampilan.</p>
+<section class="pengumuman" id="artikel" data-halaman="artikel"><div class="wrap">
+<span class="kicker k-biru"><svg><use href="#ikon-jagung"/></svg> Artikel &amp; Pengumuman</span>
+<h2>Artikel Kegiatan &amp; <span class="u">Pengumuman</span></h2>
+<p class="lead">Kabar kegiatan dan pengumuman resmi sekolah. Klik kartu untuk membaca selengkapnya.</p>
 <div class="news" id="news"></div>
 </div></section>
 
-<section class="testi" id="testimoni"><div class="wrap">
+<section class="testi" id="testimoni" data-halaman="profil"><div class="wrap">
 <span class="kicker k-biru"><svg><use href="#ikon-jagung"/></svg> Testimoni Orang Tua</span>
 <h2>Kata <span class="u">Orang Tua</span> Murid</h2>
 <p class="lead">Testimoni di bawah ini masih contoh tampilan — akan diganti kata-kata asli orang tua murid.</p>
 <div class="testi-grid" id="testi-grid"></div>
 </div></section>
 
-<section id="galeri"><div class="wrap">
+<section id="galeri" data-halaman="galeri"><div class="wrap">
 <span class="kicker k-kuning"><svg><use href="#ikon-jagung"/></svg> Galeri</span>
 <h2>Momen Seru di <span class="u">Sekolah Kami</span></h2>
 <p class="lead">Foto kegiatan asli sekolah akan menggantikan gambar ilustrasi di bawah ini.</p>
 <div class="galeri" id="galeri-grid"></div>
 </div></section>
 
-<section class="kontak" id="kontak"><div class="wrap">
+<section class="kontak" id="kontak" data-halaman="kontak"><div class="wrap">
 <span class="kicker"><svg><use href="#ikon-jagung"/></svg> Kontak</span>
 <h2>Hubungi <span class="u">Kami</span></h2>
 <p class="lead">Silakan datang atau menghubungi sekolah pada jam layanan tata usaha.</p>
@@ -458,7 +489,7 @@ footer .small{margin-top:30px;padding-top:18px;border-top:1px solid rgba(255,255
 <div class="wrap">
 <div class="cols">
 <div style="max-width:26rem"><div class="brandline"><svg><use href="#ikon-jagung"/></svg><b id="footer-nama"></b></div><span id="footer-visi"></span></div>
-<div><b>Menu</b><br><a href="#tentang">Tentang</a> &middot; <a href="#sambutan">Sambutan</a> &middot; <a href="#guru">Guru</a> &middot; <a href="#agenda">Agenda</a><br><a href="#pengumuman">Pengumuman</a> &middot; <a href="#galeri">Galeri</a> &middot; <a href="#kontak">Kontak</a></div>
+<div><b>Menu</b><br><a href="#beranda">Beranda</a> &middot; <a href="#profil">Profil</a> &middot; <a href="#guru">Guru</a> &middot; <a href="#agenda">Agenda</a><br><a href="#artikel">Artikel</a> &middot; <a href="#galeri">Galeri</a> &middot; <a href="#spmb">SPMB</a> &middot; <a href="#kontak">Kontak</a></div>
 <div><b>Maskot Kami</b><br><span id="footer-maskot"></span></div>
 </div>
 <div class="small"><span>&copy; <span id="tahun"></span> <span id="footer-nama2"></span></span><span id="footer-domain"></span></div>
@@ -469,6 +500,43 @@ document.getElementById('tahun').textContent=new Date().getFullYear();
 var burger=document.getElementById('burger'),menu=document.getElementById('menu');
 burger.addEventListener('click',function(){menu.classList.toggle('open')});
 menu.addEventListener('click',function(e){if(e.target.tagName==='A')menu.classList.remove('open')});
+var HALAMAN=["beranda","profil","guru","agenda","artikel","galeri","spmb","kontak"];
+var ALIAS={"":"beranda","tentang":"profil","visi":"profil","kearifan-lokal":"profil","testimoni":"profil","video-profil":"profil","sambutan":"beranda","pengumuman":"artikel","ringkasan":"beranda","artikel-terkini":"beranda"};
+function halamanDariHash(){
+  var h=location.hash.replace(/^#/,"");
+  if(/^artikel\/\d+$/.test(h)) return "artikel-detail";
+  if(HALAMAN.indexOf(h)>=0) return h;
+  return ALIAS[h]||"beranda";
+}
+window.__tampilArtikelDetail=function(){
+  var m=location.hash.match(/^#artikel\/(\d+)$/);
+  var kotak=document.getElementById("artikel-detail-isi");
+  if(!m||!kotak||!window.__artikel) return;
+  var p=window.__artikel[Number(m[1])];
+  if(!p){kotak.innerHTML='<a class="kembali" href="#artikel">← Kembali ke Artikel</a><h2>Artikel tidak ditemukan</h2>';return}
+  function e(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+  kotak.innerHTML='<a class="kembali" href="#artikel">← Kembali ke Artikel</a>'+
+    (p.tag?'<div><span class="tag">'+e(p.tag)+'</span></div>':"")+
+    '<h2 style="margin-top:10px">'+e(p.judul)+'</h2>'+
+    '<p style="color:var(--muted);font-weight:700;margin-top:8px">🕐 '+e(p.tanggal)+'</p>'+
+    (p.foto?'<div class="thumb"><img src="'+e(p.foto)+'" alt=""></div>':"")+
+    String(p.isi||"").split(/\n\s*\n/).map(function(par){return '<p class="isi">'+e(par)+'</p>'}).join("")+
+    '<div class="lihat-semua"><a class="btn btn-jagung" href="#artikel">Lihat Artikel Lainnya</a></div>';
+};
+function terapkanHalaman(){
+  var h=halamanDariHash();
+  document.querySelectorAll("[data-halaman]").forEach(function(elm){
+    elm.classList.toggle("sembunyi", elm.getAttribute("data-halaman")!==h);
+  });
+  document.querySelectorAll("#menu a").forEach(function(a){
+    a.classList.toggle("aktif", a.getAttribute("data-menu")===(h==="artikel-detail"?"artikel":h));
+  });
+  if(h==="artikel-detail") window.__tampilArtikelDetail();
+  window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",terapkanHalaman);
+terapkanHalaman();
+
 </script>
 <script src="config.js"></script>
 <script src="assets/gambar.js"></script>
@@ -508,6 +576,9 @@ WebSekolah.muat().then(function(K){
   el("stats-grid").innerHTML=K.statistik.map(function(s,i){
     return '<div class="stat '+warnaStat[i%6]+' reveal"><span class="ico">'+esc(s.ikon)+'</span><b>'+esc(s.angka)+'</b><span>'+esc(s.label)+'</span><small>'+esc(s.ket)+'</small></div>';
   }).join("");
+  el("ringkasan-judul").innerHTML=esc(K.tentang.judul).replace(/Sekolah Kami/,'<span class="u">Sekolah Kami</span>');
+  el("ringkasan-teks").textContent=String(K.tentang.teks||"").split(/\n\s*\n/)[0];
+  el("stats-beranda").innerHTML=el("stats-grid").innerHTML;
   el("video-judul").innerHTML=esc(K.videoProfil.judul).replace(/Sekolah/,'<span class="u">Sekolah</span>');
   el("video-teks").textContent=K.videoProfil.teks;
   var ytId="";
@@ -559,11 +630,18 @@ WebSekolah.muat().then(function(K){
   el("profil-fakta").innerHTML=K.profil.fakta.map(function(f,i){
     return '<div class="fact '+warnaFakta[i%6]+' reveal"><span class="fico">'+esc(f.ikon)+'</span><span>'+esc(f.label)+'</span><b>'+esc(f.isi)+'</b></div>';
   }).join("");
-  el("news").innerHTML=K.pengumuman.map(function(p,i){
-    return '<article class="reveal"><div class="thumb t'+(i%3+1)+'">'+(p.foto?'<img src="'+esc(p.foto)+'" alt="">':"")+
+  function kartuArtikel(p,i){
+    var ringkas=String(p.isi||"").split(/\n\s*\n/)[0];
+    if(ringkas.length>180) ringkas=ringkas.slice(0,180).trim()+"…";
+    return '<article class="reveal"><a class="kartu-link" href="#artikel/'+i+'"><div class="thumb t'+(i%3+1)+'">'+(p.foto?'<img src="'+esc(p.foto)+'" alt="">':"")+
       '<span class="ticon">'+esc(p.ikon||"📢")+'</span></div><div class="body">'+
-      (p.tag?'<span class="tag">'+esc(p.tag)+'</span>':"")+'<h3>'+esc(p.judul)+'</h3><p>'+esc(p.isi)+'</p><time>'+esc(p.tanggal)+'</time></div></article>';
-  }).join("");
+      (p.tag?'<span class="tag">'+esc(p.tag)+'</span>':"")+'<h3>'+esc(p.judul)+'</h3><p>'+esc(ringkas)+'</p><time>'+esc(p.tanggal)+'</time>'+
+      '<span class="baca-selengkapnya">Baca selengkapnya →</span></div></a></article>';
+  }
+  el("news").innerHTML=K.pengumuman.map(kartuArtikel).join("");
+  el("news-terkini").innerHTML=K.pengumuman.slice(0,3).map(kartuArtikel).join("");
+  window.__artikel=K.pengumuman;
+  if(window.__tampilArtikelDetail) window.__tampilArtikelDetail();
   el("testi-grid").innerHTML=(K.testimoni||[]).map(function(t){
     return '<div class="testi-card reveal"><div class="bintang">★★★★★</div><p>“'+esc(t.isi)+'”</p>'+
       '<div class="testi-orang">'+(t.foto?'<img src="'+esc(t.foto)+'" alt="">':'<span class="t-avatar">👤</span>')+

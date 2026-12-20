@@ -110,7 +110,7 @@ textarea{min-height:96px;resize:vertical}
       <button type="button" class="tab-btn" data-tab="profil">📋 Profil</button>
       <button type="button" class="tab-btn" data-tab="guru">👩‍🏫 Guru</button>
       <button type="button" class="tab-btn" data-tab="agenda">📅 Agenda</button>
-      <button type="button" class="tab-btn" data-tab="pengumuman">📢 Pengumuman</button>
+      <button type="button" class="tab-btn" data-tab="pengumuman">📢 Artikel & Pengumuman</button>
       <button type="button" class="tab-btn" data-tab="testimoni">💬 Testimoni</button>
       <button type="button" class="tab-btn" data-tab="galeri">🖼️ Galeri</button>
       <button type="button" class="tab-btn" data-tab="info-cepat">⚡ Informasi Cepat</button>
@@ -146,7 +146,6 @@ textarea{min-height:96px;resize:vertical}
 </div>
 
 <script src="config.js"></script>
-<script src="assets/gambar.js"></script>
 <script src="assets/konten.js"></script>
 <script>
 var K = null, sesi = null;
@@ -298,12 +297,12 @@ function bangunFormulir(){
       return '<div class="baris3">'+kolom("Ikon (emoji)","profil.fakta."+i+".ikon")+kolom("Label","profil.fakta."+i+".label")+kolom("Isi","profil.fakta."+i+".isi")+'</div>';
     }), "profil");
 
-  h += kartu("📢 Berita & Pengumuman", "Tambah pengumuman baru kapan saja; yang paling atas tampil paling dulu.",
-    daftar("pengumuman","Pengumuman",function(i){
+  h += kartu("📢 Artikel Kegiatan & Pengumuman", "Tambah artikel kegiatan atau pengumuman baru kapan saja; yang paling atas tampil paling dulu dan tiga teratas tampil sebagai artikel terkini di beranda.",
+    daftar("pengumuman","Artikel",function(i){
       return '<div class="baris3">'+kolom("Label (mis. BARU)","pengumuman."+i+".tag")+kolom("Ikon (emoji)","pengumuman."+i+".ikon")+kolom("Tanggal","pengumuman."+i+".tanggal")+'</div>'+
-             kolom("Judul pengumuman","pengumuman."+i+".judul")+
-             kolom("Isi ringkas","pengumuman."+i+".isi","area")+
-             kolomFoto("Foto pengumuman","pengumuman."+i+".foto");
+             kolom("Judul artikel / pengumuman","pengumuman."+i+".judul")+
+             kolom("Isi artikel (boleh beberapa paragraf, pisahkan dengan baris kosong)","pengumuman."+i+".isi","area")+
+             kolomFoto("Foto artikel","pengumuman."+i+".foto");
     }), "pengumuman");
 
   h += kartu("🖼️ Galeri Foto", "",
@@ -347,7 +346,7 @@ var CONTOH_BARU = {
   "visi.pilar": {ikon:"⭐",judul:"Pilar baru",isi:"Penjelasan pilar."},
   "lokal.nilai": {ikon:"🌽",judul:"Nilai baru",isi:"Penjelasan nilai."},
   "profil.fakta": {ikon:"📌",label:"Label baru",isi:"...................."},
-  "pengumuman": {tag:"BARU",judul:"Judul pengumuman baru",isi:"Isi pengumuman.",tanggal:"",foto:"",ikon:"📢"},
+  "pengumuman": {tag:"BARU",judul:"Judul artikel kegiatan baru",isi:"Isi artikel kegiatan.",tanggal:"",foto:"",ikon:"📢"},
   "galeri": {foto:"",judul:"Judul foto",ket:""}
 };
 
