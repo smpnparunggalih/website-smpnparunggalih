@@ -17,7 +17,7 @@ window.KONTEN_BAWAAN = {
     judulAkhir: "dan Berbudi Pekerti Luhur",
     teks: "SMPN Parunggalih Satu Atap menyambut Bapak/Ibu orang tua, murid, dan masyarakat. Seperti jagung yang tumbuh subur di ladang Parunggalih, anak-anak kami tumbuh berilmu dan berkarakter, berakar pada kearifan lokal kampung halamannya.",
     chips: ["📚 Terdidik", "💡 Kreatif", "🕌 Beriman", "🌽 Berakar Lokal"],
-    foto: ["assets/siswa-gerbang.jpg", "assets/ladang-jagung.jpg", "assets/ekstrakurikuler.jpg"]
+    foto: ["assets/gerbang-sekolah.jpg", "assets/ladang-jagung.jpg", "assets/ekstrakurikuler.jpg"]
   },
   strip: "TUMBUH BERILMU 🌽 BERAKAR KEARIFAN LOKAL 🌽 TERDIDIK · CERDAS · KREATIF · BERIMAN · BERBUDI PEKERTI LUHUR",
   keunggulanSingkat: [
