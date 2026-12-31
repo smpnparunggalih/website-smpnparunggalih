@@ -17,7 +17,7 @@ window.KONTEN_BAWAAN = {
     judulAkhir: "dan Berbudi Pekerti Luhur",
     teks: "SMPN Parunggalih Satu Atap menyambut Bapak/Ibu orang tua, murid, dan masyarakat. Seperti jagung yang tumbuh subur di ladang Parunggalih, anak-anak kami tumbuh berilmu dan berkarakter, berakar pada kearifan lokal kampung halamannya.",
     chips: ["📚 Terdidik", "💡 Kreatif", "🕌 Beriman", "🌽 Berakar Lokal"],
-    foto: ["assets/gerbang-sekolah.jpg", "assets/ladang-jagung.jpg", "assets/ekstrakurikuler.jpg"]
+    foto: ["assets/siswa-gerbang.jpg", "assets/ladang-jagung.jpg", "assets/ekstrakurikuler.jpg"]
   },
   strip: "TUMBUH BERILMU 🌽 BERAKAR KEARIFAN LOKAL 🌽 TERDIDIK · CERDAS · KREATIF · BERIMAN · BERBUDI PEKERTI LUHUR",
   keunggulanSingkat: [
@@ -163,24 +163,6 @@ window.WebSekolah = (function () {
     return tersimpan === undefined || tersimpan === null ? bawaan : tersimpan;
   }
 
-
-  function tukarGambar(nilai, peta) {
-    if (typeof nilai === "string") return peta[nilai] || nilai;
-    if (Array.isArray(nilai)) return nilai.map(function (v) { return tukarGambar(v, peta); });
-    if (nilai && typeof nilai === "object") {
-      var hasil = {};
-      Object.keys(nilai).forEach(function (kk) { hasil[kk] = tukarGambar(nilai[kk], peta); });
-      return hasil;
-    }
-    return nilai;
-  }
-  function tampilkanGambar(data) { return tukarGambar(data, window.GAMBAR_BAWAAN || {}); }
-  function simpanGambar(data) {
-    var balik = {};
-    Object.keys(window.GAMBAR_BAWAAN || {}).forEach(function (p) { balik[window.GAMBAR_BAWAAN[p]] = p; });
-    return tukarGambar(data, balik);
-  }
-
   function headers(token) {
     return {
       "apikey": K.supabaseAnonKey,
@@ -193,21 +175,20 @@ window.WebSekolah = (function () {
     if (!online) {
       try {
         var mentah = localStorage.getItem(LS_KONTEN);
-        if (mentah) return tampilkanGambar(gabung(window.KONTEN_BAWAAN, JSON.parse(mentah)));
+        if (mentah) return gabung(window.KONTEN_BAWAAN, JSON.parse(mentah));
       } catch (e) {}
-      return tampilkanGambar(JSON.parse(JSON.stringify(window.KONTEN_BAWAAN)));
+      return JSON.parse(JSON.stringify(window.KONTEN_BAWAAN));
     }
     try {
       var r = await fetch(K.supabaseUrl + "/rest/v1/konten?id=eq.1&select=data", { headers: headers() });
       if (!r.ok) throw new Error("HTTP " + r.status);
       var baris = await r.json();
-      if (baris.length && baris[0].data) return tampilkanGambar(gabung(window.KONTEN_BAWAAN, baris[0].data));
+      if (baris.length && baris[0].data) return gabung(window.KONTEN_BAWAAN, baris[0].data);
     } catch (e) { console.warn("Gagal memuat isi dari Supabase, memakai isi bawaan.", e); }
-    return tampilkanGambar(JSON.parse(JSON.stringify(window.KONTEN_BAWAAN)));
+    return JSON.parse(JSON.stringify(window.KONTEN_BAWAAN));
   }
 
-  async function simpan(dataAsli, token) {
-    var data = simpanGambar(dataAsli);
+  async function simpan(data, token) {
     if (!online) { localStorage.setItem(LS_KONTEN, JSON.stringify(data)); return; }
     var r = await fetch(K.supabaseUrl + "/rest/v1/konten?id=eq.1", {
       method: "PATCH", headers: Object.assign(headers(token), { "Prefer": "return=minimal" }),
@@ -265,6 +246,23 @@ window.WebSekolah = (function () {
     return s;
   }
   function keluar() { sessionStorage.removeItem(LS_SESI); }
+  async function lupaPassword(email) {
+    if (!online) throw new Error("Mode demo lokal tidak memakai email. Password awal demo: admin123.");
+    var tujuan = location.origin + location.pathname;
+    var r = await fetch(K.supabaseUrl + "/auth/v1/recover?redirect_to=" + encodeURIComponent(tujuan), {
+      method: "POST", headers: headers(), body: JSON.stringify({ email: email })
+    });
+    if (!r.ok) {
+      var j = await r.json().catch(function () { return {}; });
+      throw new Error(j.error_description || j.msg || ("Gagal mengirim email reset (HTTP " + r.status + ")."));
+    }
+  }
+  async function resetPasswordBaru(token, passwordBaru) {
+    var r = await fetch(K.supabaseUrl + "/auth/v1/user", {
+      method: "PUT", headers: headers(token), body: JSON.stringify({ password: passwordBaru })
+    });
+    if (!r.ok) throw new Error("Gagal membuat password baru (HTTP " + r.status + "). Tautan reset mungkin sudah kedaluwarsa, minta tautan baru.");
+  }
   async function gantiPassword(passwordLama, passwordBaru, token) {
     if (!online) {
       var tersimpan = localStorage.getItem(LS_PASS) || "admin123";
@@ -279,5 +277,6 @@ window.WebSekolah = (function () {
   }
 
   return { online: online, muat: muat, simpan: simpan, unggahFoto: unggahFoto, gabung: gabung,
-           login: login, keluar: keluar, sesi: sesi, gantiPassword: gantiPassword };
+           login: login, keluar: keluar, sesi: sesi, gantiPassword: gantiPassword,
+           lupaPassword: lupaPassword, resetPasswordBaru: resetPasswordBaru };
 })();
